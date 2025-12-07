@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Protected School Page</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzae64Z6m6bKmuoWCNa6wuCcamxK2LyjrKnQ&s') no-repeat center center fixed;
+        background-size: cover;
+        color: #fff;
+    }
+    .overlay {
+        background: rgba(0,0,0,0.6);
+        min-height: 100vh;
+        padding: 50px 20px;
+    }
+    h1, h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .section {
+        background: rgba(0,0,0,0.5);
+        padding: 25px;
+        margin: 25px auto;
+        border-radius: 10px;
+        max-width: 900px;
+    }
+    p {
+        font-size: 18px;
+        line-height: 1.7;
+    }
+    .quote {
+        font-style: italic;
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    /* typing effect */
+    .typing {
+        border-right: 3px solid #fff;
+        white-space: nowrap;
+        overflow: hidden;
+        width: 0;
+        animation: typing 4s steps(60, end) forwards, blink .7s step-end infinite;
+        font-size: 30px;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    @keyframes typing { from { width: 0; } to { width: 100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+</style>
+
+<script>
+window.onload = function() {
+    let password = prompt("Enter password:");
+
+    if (password === "student123") {
+        loadStudentPage();
+    } else if (password === "sir925") {
+        loadTeacherPage();
+    } else {
+        alert("Incorrect password!");
+        document.body.innerHTML = '<h1 style="text-align:center;margin-top:50px;">Access Denied</h1>';
+    }
+};
+
+function loadStudentPage() {
+    document.body.innerHTML = `
+    <div class="overlay">
+        <div class="typing">Hi Student! Welcome to PISJ – Azziah</div>
+
+        <div class="section">
+            <h2>About the School</h2>
+            <p>Our school is a place of knowledge, values, and inspiration for every student.</p>
+            <p>Students grow academically, socially, and emotionally inside a supportive environment.</p>
+        </div>
+
+        <div class="section">
+            <h2>Student Life</h2>
+            <p>Every day is a new adventure filled with learning, fun, and creativity.</p>
+            <p>Sports, clubs, and activities help build confidence and leadership skills.</p>
+        </div>
+
+        <div class="section">
+            <h2>School History</h2>
+            <p>The school was established in <strong>1959</strong> for embassy children.</p>
+            <p>It expanded to serve the Pakistani community in Jeddah.</p>
+            <p>The current Azziah campus opened in <strong>1984</strong>.</p>
+        </div>
+
+        <p class="quote">"PISJ – Azziah is where your future begins."</p>
+    </div>
+    `;
+}
+
+function loadTeacherPage() {
+    document.body.innerHTML = `
+    <div class="overlay">
+        <div class="typing">welcome Sir! to PISJ – Azziah</div>
+
+        <div class="section">
+            <h2>About the School</h2>
+            <p>PISJ – Azziah stands for excellence, discipline, and strong educational values.</p>
+            <p>Teachers play a major role in shaping the minds and futures of students.</p>
+        </div>
+
+        <div class="section">
+            <h2>Our Teachers</h2>
+            <p>Teachers are the guiding lights who inspire curiosity and a passion for learning.</p>
+            <p>Your dedication transforms classrooms into places of inspiration and growth.</p>
+        </div>
+
+        <div class="section">
+            <h2>School History</h2>
+            <p>Founded in <strong>1959</strong> as an embassy school.</p>
+            <p>Later expanded for the Pakistani community in Jeddah.</p>
+            <p>Current Aziziyah building opened in <strong>1984</strong>.</p>
+        </div>
+
+        <p class="quote">"Thank you for being the reason students dream, learn, and achieve."</p>
+    </div>
+    `;
+}
+</script>
+</head>
+
+<body></body>
+</html>
